@@ -710,8 +710,8 @@ int TestRunner::integrationTests()
         passedTests++;
     totalTests++;
 
-    // Assignment provided tests
-    if (runTest("Assignment Instructions", {"add x3, x4, x7",
+    // Sample instruction tests
+    if (runTest("Sample Instructions", {"add x3, x4, x7",
                                             "beq x4, x7, L1",
                                             "add x1, x2, x3",
                                             "L1:",

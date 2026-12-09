@@ -2,8 +2,6 @@
 
 An assembler, disassembler, interactive debugger and microarchitecture simulator for RISC-V, written in C++17 with no third-party dependencies. The same C++ core compiles to WebAssembly and drives a browser-based simulator.
 
-Built for the Computer Architecture course (CS2323) at IIT Hyderabad.
-
 **[Try the simulator in your browser](https://rmuk655.github.io/RISC-V-Toolchain-Web-Simulator/)**: the C++ engine compiled to WebAssembly, no install needed. It is rebuilt and redeployed from `main` by GitHub Actions, and a Node smoke test runs a program through the same bindings on every build.
 
 ## Screenshots

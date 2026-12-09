@@ -29,3 +29,7 @@ test*.dump
 .graphify/
 graphify-out/
 .tools/
+
+# third-party / reference documents kept locally, not redistributed
+HandP_RISCV.pdf
+Comp Arch Syllabus.txt
