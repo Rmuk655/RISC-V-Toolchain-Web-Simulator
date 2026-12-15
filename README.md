@@ -49,7 +49,7 @@ flowchart LR
 
 ## Setup
 
-Ubuntu/WSL (needs sudo for apt): `bash setup.sh` installs build tools, make, nodejs and Python, creates `.venv`, installs `requirements.txt` (visualizer only) and runs `make build`. The web build (`make websim`) needs Emscripten; `setup.sh` installs it from the official emsdk repo (https://github.com/emscripten-core/emsdk) into `./emsdk`. Then `source emsdk/emsdk_env.sh && make websim`. Run the tests with `make test`. The suite runs 138 checks (assembler, disassembler, simulator and pipeline-hazard tests); all pass, and CI runs them on every push.
+Ubuntu/WSL (needs sudo for apt): `bash setup.sh` installs build tools, make, nodejs and Python, creates `.venv`, installs `requirements.txt` (visualizer only) and runs `make build`. The web build (`make websim`) needs Emscripten; `setup.sh` installs it from the official emsdk repo (https://github.com/emscripten-core/emsdk) into `./emsdk`. Then `source emsdk/emsdk_env.sh && make websim`. Run the tests with `make test`. The suite runs 138 checks: 10 unit, 4 integration, 24 assembler, 24 disassembler, 24 simulator, 21 semantics, 14 cache and 17 pipeline-hazard tests. All pass, and CI runs them on every push.
 
 ## Quick start
 
