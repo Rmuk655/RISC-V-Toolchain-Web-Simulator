@@ -2,6 +2,8 @@
 
 An assembler, disassembler, interactive debugger and microarchitecture simulator for RISC-V, written in C++17 with no third-party dependencies. The same C++ core compiles to WebAssembly and drives a browser-based simulator.
 
+**At a glance:** 138 automated checks (assembler, disassembler, simulator, instruction semantics, cache and pipeline-hazard tests) run in CI on every push; one C++17 engine serves the command-line debugger and the WebAssembly build behind the live demo.
+
 **[Try the simulator in your browser](https://rmuk655.github.io/RISC-V-Toolchain-Web-Simulator/)**: the C++ engine compiled to WebAssembly, no install needed. It is rebuilt and redeployed from `main` by GitHub Actions, and a Node smoke test runs a program through the same bindings on every build.
 
 ## Screenshots
@@ -156,8 +158,10 @@ The suite is platform independent: path separators in the expected output are no
 | `Simulator.*`, `InteractiveSimulator.*`, `Memory.*`, `BreakPointInfo.*`, `ShadowCallStack.*`, `CallFrame.h` | Execution engine, debugger, memory |
 | `Cache*.*`, `AddressDecoder.h`, `CachesimulatorGUI.py` | Cache model and visualizer |
 | `HazardDetector.*`, `PipelineSimulator.h` | Pipeline hazard analysis |
-| `Wasm_bindings.cpp`, `index.html`, `script.js`, `styles.css`, `serve_wasm.py` | WebAssembly bindings and browser front end |
+| `Wasm_bindings.cpp`, `index.html`, `scriptNew.js`, `stylesNew.css`, `serve_wasm.py` | WebAssembly bindings and the browser front end deployed to GitHub Pages |
+| `indexOld.html` (with `script.js`, `styles.css`), `index_v1.html` | Earlier versions of the browser front end, kept for reference |
 | `TestRunner.*`, `Test/` | Test harness, inputs and expected outputs |
+| `tests/wasm_smoke.mjs` | Node smoke test of the WebAssembly bindings, run by the Pages workflow |
 | `Makefile` | `build`, `test`, `assemble`, `deassemble`, `simulate`, `websim`, `serve`, `clean` |
 
 ## Supported instructions
