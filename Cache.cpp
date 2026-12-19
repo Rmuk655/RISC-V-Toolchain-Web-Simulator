@@ -277,7 +277,6 @@
         // Write  Allocate for Write Back as per problem statement.
         // means: Write back + allocate on miss -> On a write miss, the block is first loaded from memory to cache, then updated.
         // Note: Memory is updated later when the block is evicted as block is marked as dirty
-        //if(config.writePolicy == WritePolicy::WB)
         if (isWrite) {
             block->writeData(address, size, value, config.blockSize);
             block->markDirty();

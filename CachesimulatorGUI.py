@@ -2,7 +2,6 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401 unused import
-import re
 
 st.set_page_config(layout="wide")
 st.title("📊 Cache Simulation Visualizer with 3D Comparison")

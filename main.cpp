@@ -29,7 +29,6 @@ void assembleFile(const std::string &asmFilePath, ISAMode mode = ISAMode::RV32I)
     while (std::getline(inFile, line))
     {
 
-        // if (!line.empty())
         instructions.push_back(line);
     }
 

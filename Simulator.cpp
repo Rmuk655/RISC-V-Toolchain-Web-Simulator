@@ -102,8 +102,6 @@ void Simulator::setRegValue(int regNum, int64_t value)
     // x0 always zero ; do not allow to overwrite
     if (regNum == 0)
         return;
-    // ra value is for managing return addresses; track when it is overwritten for debugging
-    // if (regNum == 1)  std::cout <<" Overwriting ra value : "<< value << "\n";
     regs[regNum] = isRV64() ? value : (int64_t)(int32_t)value;
 }
 
@@ -161,8 +159,6 @@ void Simulator::run()
     if (!pauseRequested && running && !hitBreakpoint)
     {
         out << "Program completed (possibly reached end of program).\n";
-        // resetRegsMemStack();
-        // cacheSim.invalidate();
     }
     // reset
     pauseRequested = false;
@@ -175,12 +171,9 @@ int Simulator::step()
     int instrIndex = (int)(pc) / 4;
     if (program.size() == 0 || instrIndex < 0 || instrIndex >= (int)program.size())
     {
-        // if(instrIndex>0){
-        //     if (instrIndex >= (int)program.size() || instrIndex < 0) {
         out << " Nothing to step: reached end of the progeam \n";
         return 0;
     }
-    //}
 
     // FInd the assembly source code line from pc.
 

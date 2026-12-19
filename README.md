@@ -159,7 +159,6 @@ The suite is platform independent: path separators in the expected output are no
 | `Cache*.*`, `AddressDecoder.h`, `CachesimulatorGUI.py` | Cache model and visualizer |
 | `HazardDetector.*`, `PipelineSimulator.h` | Pipeline hazard analysis |
 | `Wasm_bindings.cpp`, `index.html`, `scriptNew.js`, `stylesNew.css`, `serve_wasm.py` | WebAssembly bindings and the browser front end deployed to GitHub Pages |
-| `indexOld.html` (with `script.js`, `styles.css`), `index_v1.html` | Earlier versions of the browser front end, kept for reference |
 | `TestRunner.*`, `Test/` | Test harness, inputs and expected outputs |
 | `tests/wasm_smoke.mjs` | Node smoke test of the WebAssembly bindings, run by the Pages workflow |
 | `Makefile` | `build`, `test`, `assemble`, `deassemble`, `simulate`, `websim`, `serve`, `clean` |
