@@ -149,6 +149,29 @@ The suite covers:
 
 The suite is platform independent: path separators in the expected output are normalized, and `RANDOM` cache replacement uses a built-in seeded generator, so results are reproducible on Windows, Linux and macOS.
 
+## Reproduce the results
+
+Linux, WSL or macOS with `g++` (C++17) and `make`. From a fresh clone:
+
+```bash
+git clone https://github.com/Rmuk655/RISC-V-Toolchain-Web-Simulator.git && cd RISC-V-Toolchain-Web-Simulator
+make build
+make test > run-tests.txt 2>&1; echo "exit $?"
+grep -E "Summary|run: [0-9]+" run-tests.txt
+```
+
+`make test` runs `./riscv_sim.exe -mode RV64IM -t` (`TestRunner::runAllTests`) and exits non-zero if any group fails. The cache tests write `test.log` in the working directory, so keep the captured output under a different name.
+
+| Number | Where it comes from | Output line | Committed evidence |
+|---|---|---|---|
+| 10 unit | `TestRunner::unitTests` | `Unit Test Summary: 10/10 passed.` | `TestRunner.cpp` |
+| 4 integration | `TestRunner::integrationTests` | `Integration Test Summary: 4/4 passed.` | `TestRunner.cpp` |
+| 24 assembler, 24 disassembler, 24 simulator | every program under `Test/` | `Assembler / Deassembler / Simulator Tests run: 24, passed: 24` | `.s`, `.b` and `.expect` files under `Test/` |
+| 21 semantics (18 RV64IM + 3 RV32IM) | `Test/Semantics`, `Test/Semantics32` | `Semantics tests run: 18, passed: 18` and `3, passed: 3` | expected register values next to each program |
+| 14 cache | `Test/CacheSimulator/*` | `Cache tests run: 14, passed: 14` | config and expected log per case |
+| 17 pipeline hazard | `Test/PipelineHazards/*` | `Hazard tests run: 17, passed: 17` | expected hazard report per case |
+| 138 in total, on every push | `.github/workflows/ci.yml` runs `make build` and `make test` on `ubuntu-latest` | | Actions tab of the repository |
+
 ## Repository layout
 
 | Path | Contents |
